@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cupid Financial</title>
+  <style>
+    :root{--bg:#f6f1ea;--card:#fff;--text:#1d1915;--muted:#6d655c;--line:rgba(29,25,21,.08);--accent:#0b676f;--accent2:#17818a;--gold:#c89b3c;--shadow:0 20px 60px rgba(29,25,21,.10);--radius:24px}
+    *{box-sizing:border-box} body{margin:0;font-family:Arial,Helvetica,sans-serif;background:radial-gradient(circle at top left,#fff 0%,var(--bg) 55%,#ece4da 100%);color:var(--text)} a{text-decoration:none;color:inherit}
+    .wrap{max-width:1200px;margin:0 auto;padding:24px} .nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:22px} .dot{width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--gold));box-shadow:0 0 0 6px rgba(11,103,111,.10)}
+    .navlinks{display:flex;gap:12px;flex-wrap:wrap} .btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 22px;border-radius:999px;font-weight:700;border:1px solid transparent;cursor:pointer;transition:.2s ease}
+    .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:var(--shadow)} .btn-secondary{background:#fff;border-color:var(--line);color:var(--text)}
+    .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:stretch;margin-top:18px} .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+    .copy{padding:36px} .kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700} h1{font-size:clamp(2.5rem,4vw,4.5rem);line-height:1.02;margin:14px 0 14px}
+    .lead{font-size:18px;line-height:1.7;color:var(--muted);max-width:52ch} .motto{margin-top:18px;font-size:16px;color:var(--text);font-weight:700} .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+    .visual{min-height:520px;background:linear-gradient(135deg,rgba(11,103,111,.12),rgba(23,129,138,.05));position:relative;display:grid;place-items:end center;padding:28px}
+    .art{width:min(100%,520px);aspect-ratio:1/1.05;border-radius:30px;background:radial-gradient(circle at 35% 25%,rgba(255,255,255,.9),rgba(255,255,255,.0) 32%),linear-gradient(145deg,#f2d7bf 0%,#d9b28d 22%,#f0caa6 45%,#bd845e 68%,#6f3e2c 100%);position:relative;overflow:hidden;box-shadow:var(--shadow)}
+    .face{position:absolute;border-radius:50%;background:linear-gradient(145deg,#f5d7be,#c98f68)} .face.left{width:210px;height:250px;left:48px;top:120px;transform:rotate(-12deg)} .face.right{width:210px;height:250px;right:58px;top:122px;transform:rotate(10deg)}
+    .hair{position:absolute;background:#1a1310;border-radius:44% 44% 38% 38%} .hair.left{width:220px;height:160px;left:42px;top:86px;transform:rotate(-10deg)} .hair.right{width:220px;height:160px;right:48px;top:88px;transform:rotate(12deg)}
+    .heart{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:82px;color:#d24b63;text-shadow:0 8px 22px rgba(210,75,99,.25)}
+    .cardgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px} .mini{padding:22px;border-radius:20px;background:#fff;border:1px solid var(--line);box-shadow:0 8px 24px rgba(29,25,21,.05)}
+    .mini h3{margin:0 0 8px;font-size:18px} .mini p{margin:0;color:var(--muted);line-height:1.6} .section{margin-top:22px}
+    .mockpage{min-height:100vh;display:none} .mockpage.active{display:block} .landing{padding:80px 36px;text-align:center} .landing h2{font-size:clamp(2rem,3vw,3rem);margin:0 0 12px} .landing p{color:var(--muted);font-size:18px;line-height:1.7;max-width:56ch;margin:0 auto}
+    .dashboard{display:grid;grid-template-columns:1.3fr .9fr;gap:24px;margin-top:24px} .dashbox{padding:28px} .list{display:grid;gap:12px;margin-top:14px} .item{display:flex;justify-content:space-between;gap:16px;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:#fff}
+    .item strong{display:block;margin-bottom:4px} .footer{padding:26px 0 10px;color:var(--muted);font-size:14px;text-align:center}
+    @media (max-width:900px){.hero,.dashboard{grid-template-columns:1fr}.cardgrid{grid-template-columns:1fr}.nav{flex-direction:column;align-items:flex-start}.copy,.dashbox,.landing{padding:24px}.visual{min-height:420px}}
+  </style>
+</head>
+<body>
+  <div id="home" class="mockpage active">
+    <div class="wrap">
+      <header class="nav">
+        <div class="brand"><span class="dot"></span><span>Cupid Financial</span></div>
+        <nav class="navlinks">
+          <a class="btn btn-secondary" href="#" onclick="showPage('login');return false;">Login</a>
+          <a class="btn btn-primary" href="#" onclick="showPage('open');return false;">Open an account</a>
+        </nav>
+      </header>
+      <div style="display:flex;justify-content:flex-end;margin-top:8px;"><a class="btn btn-secondary" href="#" onclick="showPage('home');return false;">Log out</a></div>
+      <section class="hero">
+        <div class="panel copy">
+          <div class="kicker">Private banking-style experience</div>
+          <h1>Your bank, your rule.</h1>
+          <p class="lead">Welcome to Cupid Financial — a polished account experience for modern clients who want clarity, confidence, and seamless account access.</p>
+          <div class="motto">Cupid Financial, Own your bank.</div>
+          <div class="actions">
+            <a class="btn btn-primary" href="#" onclick="showPage('open');return false;">Open an account</a>
+            <a class="btn btn-secondary" href="#" onclick="showPage('login');return false;">Login</a>
+          </div>
+        </div>
+        <div class="panel visual">
+          <div class="art" aria-label="Illustrated romantic couple portrait">
+            <div class="hair left"></div><div class="hair right"></div><div class="face left"></div><div class="face right"></div><div class="heart">♡</div>
+          </div>
+        </div>
+      </section>
+      <section class="cardgrid section">
+        <div class="mini"><h3>Simple access</h3><p>Open an account or sign in to continue to your dashboard.</p></div>
+        <div class="mini"><h3>Fast support</h3><p>Need help? Reach out to your assigned support channel for guidance.</p></div>
+        <div class="mini"><h3>Professional design</h3><p>A clean homepage built for a premium financial brand presentation.</p></div>
+      </section>
+    </div>
+  </div>
+  <div id="open" class="mockpage"><div class="wrap"><header class="nav"><div class="brand"><span class="dot"></span><span>Cupid Financial</span></div><a class="btn btn-secondary" href="#" onclick="showPage('home');return false;">Back</a></header><section class="panel landing"><div class="kicker">Open an account</div><h2>Contact support or reach out to your assigned agent.</h2><p>Please connect with support for account opening guidance and next steps.</p></section></div></div>
+  <div id="login" class="mockpage"><div class="wrap"><header class="nav"><div class="brand"><span class="dot"></span><span>Cupid Financial</span></div><a class="btn btn-secondary" href="#" onclick="showPage('home');return false;">Back</a></header><section class="panel landing"><div class="kicker">Login</div><h2>Continue to the initial login page.</h2><p>This route is linked to the existing sign-in experience you already have configured.</p></section></div></div>
+  <div id="dashboard" class="mockpage"><div class="wrap"><header class="nav"><div class="brand"><span class="dot"></span><span>Cupid Financial</span></div><a class="btn btn-secondary" href="#" onclick="showPage('home');return false;">Back</a></header><section class="dashboard"><div class="panel dashbox"><div class="kicker">Account overview</div><h2 style="margin:10px 0 16px;">Dashboard actions</h2><div class="list"><div class="item"><div><strong>Transfer</strong><span style="font-size:14px;color:var(--muted)">Move funds between accounts.</span></div><a class="btn btn-secondary" href="#" onclick="showPage('transfer');return false;">Transfer</a></div><div class="item"><div><strong>Deposit</strong><span style="font-size:14px;color:var(--muted)">Add funds with support instructions.</span></div><a class="btn btn-secondary" href="#" onclick="showPage('deposit');return false;">Deposit</a></div></div></div><div class="panel dashbox"><h2 style="margin-top:0;">Account snapshot</h2><p style="font-size:14px;color:var(--muted)">A premium overview panel for account summary, status, and actions.</p></div></section></div></div>
+  <div id="transfer" class="mockpage"><div class="wrap"><header class="nav"><div class="brand"><span class="dot"></span><span>Cupid Financial</span></div><a class="btn btn-secondary" href="#" onclick="showPage('dashboard');return false;">Back</a></header><section class="panel landing"><div class="kicker">Transfer</div><h2>Error 407 (Contact Support)</h2><p>The transfer option is currently unavailable. Please contact support for assistance.</p></section></div></div>
+  <div id="deposit" class="mockpage"><div class="wrap"><header class="nav"><div class="brand"><span class="dot"></span><span>Cupid Financial</span></div><a class="btn btn-secondary" href="#" onclick="showPage('dashboard');return false;">Back</a></header><section class="panel landing"><div class="kicker">Deposit</div><h2>Contact support for deposit instructions.</h2><p>Deposit processing is handled through support so you can receive the correct instructions.</p></section></div></div>
+  <script>function showPage(id){document.querySelectorAll('.mockpage').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}</script>
+</body>
+</html>
